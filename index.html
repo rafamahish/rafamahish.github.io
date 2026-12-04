@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杭州一品探花论坛 | 城市生活观察与同城交流社区</title>
+<meta name="description" content="杭州一品探花论坛是聚焦杭州城市生活、街巷观察与同城交流的品牌社区，分享西湖周边生活资讯、杭帮美食点评与本地话题讨论。">
+<meta name="keywords" content="杭州一品探花论坛,杭州同城论坛,杭州城市生活,西湖生活观察,杭帮美食,杭州本地社区">
+<meta property="og:title" content="杭州一品探花论坛 | 城市生活观察与同城交流社区">
+<meta property="og:description" content="杭州一品探花论坛，聚焦杭州城市生活、街巷观察与同城交流的本地品牌社区。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --primary:#0e5c74;
+  --primary-deep:#0a3f52;
+  --primary-light:#1c7f9c;
+  --accent:#d9743b;
+  --accent-soft:#f6e3d6;
+  --ink:#1a2a33;
+  --ink-soft:#4b616d;
+  --line:#d8e3e8;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --shadow:0 6px 24px rgba(14,92,116,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:10px;top:10px}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部条 */
+.topbar{background:var(--primary-deep);color:#cfe4ec;font-size:.82rem;padding:.4rem 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar a{color:#d8ecf3}
+
+/* 头部导航 */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(14,92,116,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.12rem;color:var(--primary-deep)}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;display:grid;place-items:center;font-size:1rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.68rem;color:var(--ink-soft);font-weight:400;letter-spacing:.12em}
+nav.anchor{display:flex;gap:.3rem;flex-wrap:wrap}
+nav.anchor a{padding:.45rem .7rem;border-radius:8px;font-size:.92rem;color:var(--ink-soft);font-weight:500}
+nav.anchor a:hover,nav.anchor a.active{background:var(--accent-soft);color:var(--primary-deep)}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.search-box input{border:0;padding:.5rem .9rem;font-size:.88rem;width:170px;outline:none;color:var(--ink)}
+.search-box button{border:0;background:var(--primary);color:#fff;padding:.5rem .9rem;cursor:pointer;font-size:.88rem}
+.search-box button:hover{background:var(--primary-light)}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:.45rem .6rem;cursor:pointer;color:var(--primary-deep);font-size:1.1rem}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,#0b4557 0%,#0e5c74 55%,#177b93 100%);color:#eef7fa;padding:3.4rem 0 3rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-6%;bottom:-30%;width:46vw;height:46vw;max-width:520px;max-height:520px;border-radius:50%;background:radial-gradient(circle,rgba(217,116,59,.28),transparent 68%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.25;margin-bottom:1rem;letter-spacing:.01em}
+.hero p.lead{color:#cfe4ec;font-size:1.02rem;max-width:34em}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff}
+.hero-stats div span{font-size:.8rem;color:#bcd9e3}
+.hero-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:1.3rem;backdrop-filter:blur(6px)}
+.hero-card h2{font-size:1rem;color:#fff;margin-bottom:.7rem}
+.hero-card ul{list-style:none;font-size:.9rem;color:#d6eaf1}
+.hero-card li{padding:.45rem 0;border-bottom:1px dashed rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:1rem}
+.hero-card li:last-child{border-bottom:0}
+.hero-card li span{color:#f0cbb4;white-space:nowrap;font-size:.82rem}
+.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:600;font-size:.94rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c05f28;transform:translateY(-2px);color:#fff}
+.btn-ghost{background:transparent;color:#eef7fa;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+section:nth-child(even){background:#fff}
+.sec-head{max-width:46em;margin-bottom:2rem}
+.kicker{display:inline-block;font-size:.76rem;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:.5rem}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);color:var(--primary-deep);line-height:1.3}
+.sec-head p{color:var(--ink-soft);margin-top:.6rem;font-size:.97rem}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(14,92,116,.16)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.06rem;color:var(--primary-deep);line-height:1.4}
+.card p{font-size:.91rem;color:var(--ink-soft);flex:1}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.74rem;background:var(--bg);border:1px solid var(--line);color:var(--primary);padding:.15rem .55rem;border-radius:999px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:.6rem;margin-top:.2rem}
+
+/* 筛选区 */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:.4rem .95rem;font-size:.87rem;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--primary-light);color:var(--primary)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.empty-tip{display:none;text-align:center;color:var(--ink-soft);padding:2rem;font-size:.95rem}
+
+/* 列表型内容 */
+.post{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);transition:transform .2s}
+.post:hover{transform:translateX(4px)}
+.post .thumb{flex:0 0 108px}
+.post .thumb img{border-radius:10px;aspect-ratio:1/1;object-fit:cover}
+.post h3{font-size:1rem;color:var(--primary-deep);margin-bottom:.3rem}
+.post p{font-size:.88rem;color:var(--ink-soft)}
+.post .meta{font-size:.78rem;color:var(--primary-light);margin-top:.4rem}
+
+/* 数据条 */
+.stats-band{background:var(--primary-deep);color:#e6f2f7}
+.stats-band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;padding:2.2rem 0}
+.stats-band strong{display:block;font-size:1.9rem;color:#fff}
+.stats-band span{font-size:.84rem;color:#b8d5e0}
+
+/* 排行 */
+.rank{list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.rank li{display:flex;gap:.9rem;align-items:center;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);font-size:.93rem;transition:background .2s}
+.rank li:last-child{border-bottom:0}
+.rank li:hover{background:var(--bg)}
+.rank .num{flex:0 0 26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.84rem}
+.rank li:nth-child(-n+3) .num{background:var(--accent);color:#fff}
+.rank .t{flex:1;color:var(--ink)}
+.rank .h{color:var(--ink-soft);font-size:.82rem}
+
+/* 评论/互动 */
+.interact{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.act{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;color:var(--ink-soft);display:inline-flex;align-items:center;gap:.35rem;transition:all .2s}
+.act:hover{border-color:var(--primary-light);color:var(--primary)}
+.act.liked{background:#fdeceb;border-color:#f1a9a3;color:#c0392b}
+.act.saved{background:#fff4e5;border-color:#f0c28a;color:#b8701c}
+.act.shared{background:#e8f4f1;border-color:#9ecdc3;color:var(--primary-deep)}
+
+/* FAQ */
+.faq{max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.15rem;font-size:.98rem;font-weight:600;color:var(--primary-deep);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-q:hover{background:var(--bg)}
+.faq-q .ico{color:var(--accent);font-weight:700;transition:transform .25s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem;color:var(--ink-soft);font-size:.91rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+
+/* 作者/弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(10,40,52,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.6rem;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+.modal h3{color:var(--primary-deep);margin-bottom:.6rem}
+.modal p{font-size:.92rem;color:var(--ink-soft);margin-bottom:.7rem}
+.modal .close{position:absolute;right:.8rem;top:.6rem;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink-soft)}
+.modal .close:hover{color:var(--accent)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%) translateY(20px);background:var(--primary-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 回到顶部 */
+.totop{position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;border:0;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 22px rgba(14,92,116,.35);opacity:0;pointer-events:none;transition:all .3s;z-index:90}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--accent)}
+
+/* 页脚 */
+footer.site{background:#0a3a49;color:#bcd5df;padding:3rem 0 1.4rem;font-size:.9rem}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+footer.site h4{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer.site ul{list-style:none}
+footer.site li{padding:.26rem 0}
+footer.site a{color:#bcd5df}
+footer.site a:hover{color:#f0cbb4}
+footer .bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8fb0bd}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.8rem}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats-band .wrap{grid-template-columns:repeat(2,1fr)}
+  footer.site .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15px}
+  nav.anchor{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:.6rem;border-bottom:1px solid var(--line);box-shadow:0 12px 22px rgba(14,92,116,.12)}
+  nav.anchor.open{display:flex}
+  .burger{display:block}
+  .search-box input{width:110px}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .post .thumb{flex-basis:86px}
+  section{padding:2.4rem 0}
+  .hero{padding:2.4rem 0 2.2rem}
+  footer.site .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>杭州本地城市生活观察 · 记录街巷与日常</span>
+    <span>2026年12月3日 · <a href="#join">欢迎投稿</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="杭州一品探花论坛首页">
+      <span class="mark">探花</span>
+      <span>杭州一品探花论坛<small>HANGZHOU CITY FORUM</small></span>
+    </a>
+    <nav class="anchor" id="anchorNav" aria-label="页内导航">
+      <a href="#about">关于论坛</a>
+      <a href="#topics">热门话题</a>
+      <a href="#guide">街巷指南</a>
+      <a href="#voices">会员声音</a>
+      <a href="#rank">本周排行</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <input id="siteSearch" type="search" placeholder="搜索话题关键词" aria-label="搜索本站话题">
+        <button id="searchBtn" type="button">搜索</button>
+      </div>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="anchorNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">杭州一品探花论坛</h1>
+        <p class="lead">一座城市值得被慢慢读懂。杭州一品探花论坛以杭州为原点，围绕西湖、运河、街巷与社区，记录城市生活的细节，汇集同城话题、生活方式观察与本地经验分享，让每一位关心杭州的人都能找到交流的落点。</p>
+        <div class="hero-stats">
+          <div><strong>38,600+</strong><span>注册会员</span></div>
+          <div><strong>12,940</strong><span>话题帖文</span></div>
+          <div><strong>9 年</strong><span>持续运营</span></div>
+        </div>
+        <p style="margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#topics">浏览热门话题</a>
+          <a class="btn btn-ghost" href="#join">加入同城讨论</a>
+        </p>
+      </div>
+      <aside class="hero-card" aria-label="论坛今日速览">
+        <h2>今日速览</h2>
+        <ul>
+          <li>湖滨步行街周末人流观察 <span>热度 982</span></li>
+          <li>运河夜跑路线推荐与实测 <span>热度 764</span></li>
+          <li>老社区小店翻新记 <span>热度 651</span></li>
+          <li>杭帮菜秋季菜单点评 <span>热度 588</span></li>
+          <li>城西通勤时段体验记录 <span>热度 513</span></li>
+        </ul>
+        <p style="margin-top:1rem;font-size:.8rem;color:#bcd9e3">数据由论坛编辑组每日整理，仅作话题参考。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">ABOUT THE FORUM</span>
+        <h2 id="about-title">关于杭州一品探花论坛：从一座城到一群人的日常</h2>
+        <p>论坛自2017年建立以来，一直以杭州城市生活为主线，主张真实、克制、有信息量的交流方式。我们希望讨论不止停留在观点，更能补充可验证的细节与可参考的经验。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=800&q=60" alt="杭州西湖岸边树影与湖面晨光" loading="lazy">
+          <div class="body">
+            <h3>城市观察</h3>
+            <p>从湖滨到钱塘江畔，记录四季流转中的街景变化、公共空间使用体验与城市更新进程，为城市生活留下可供追溯的文字样本。</p>
+            <div class="tags"><span class="tag">西湖</span><span class="tag">城市更新</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=60" alt="杭州本地餐馆内木质餐桌与暖色灯光" loading="lazy">
+          <div class="body">
+            <h3>生活方式</h3>
+            <p>关注杭帮菜的时令做法、社区咖啡店的经营故事、周末短途路线与手作市集，把值得反复回访的日常整理成可读的清单。</p>
+            <div class="tags"><span class="tag">杭帮美食</span><span class="tag">周末路线</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=60" alt="城市社区交流活动现场的人群与座椅" loading="lazy">
+          <div class="body">
+            <h3>同城交流</h3>
+            <p>为杭州本地居民与新到访者提供提问、分享与协作的空间，围绕居住、通勤、亲子与文化活动形成长期、理性的讨论氛围。</p>
+            <div class="tags"><span class="tag">同城交流</span><span class="tag">社区</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-band" aria-label="论坛数据概览">
+    <div class="wrap">
+      <div><strong>62%</strong><span>会员常住杭州主城区</span></div>
+      <div><strong>4,180</strong><span>条街巷实地观察记录</span></div>
+      <div><strong>1,760</strong><span>篇美食与生活点评</span></div>
+      <div><strong>96%</strong><span>有效讨论帖回复率</span></div>
+    </div>
+  </div>
+
+  <!-- 热门话题 -->
+  <section id="topics" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">HOT TOPICS</span>
+        <h2 id="topics-title">本周热门话题：杭州一品探花论坛正在讨论什么</h2>
+        <p>话题由编辑组结合讨论热度与信息密度筛选。点击标签可快速筛选，帮助你定位感兴趣的城市生活方向。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="话题分类筛选">
+        <button class="chip on" data-cat="all">全部话题</button>
+        <button class="chip" data-cat="city">城市观察</button>
+        <button class="chip" data-cat="food">杭帮美食</button>
+        <button class="chip" data-cat="route">出行路线</button>
+        <button class="chip" data-cat="life">社区生活</button>
+      </div>
+
+      <div class="grid grid-3" id="topicGrid">
+        <article class="card" data-cat="city">
+          <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=60" alt="杭州湖滨步行街傍晚行人流动的街景" loading="lazy">
+          <div class="body">
+            <h3>湖滨步行街的人流时段观察</h3>
+            <p>连续三周记录工作日与周末的人流变化，整理出更适合散步与拍照的时间窗口，并附上周边公共座椅与无障碍通道位置说明。</p>
+            <div class="tags"><span class="tag">城市观察</span><span class="tag">湖滨</span></div>
+            <div class="card-foot"><span>作者：湖畔记录者</span><span>阅读 3,204</span></div>
+          </div>
+        </article>
+        <article class="card" data-cat="food">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=60" alt="杭帮菜时令菜肴摆盘与青瓷餐具" loading="lazy">
+          <div class="body">
+            <h3>秋季杭帮菜菜单点评合集</h3>
+            <p>从龙井虾仁到桂花糖藕，会员们以盲测方式记录十五家餐厅的出品稳定性与分量表现，给出适合家庭聚餐的参考排序。</p>
+            <div class="tags"><span class="tag">杭帮美食</span><span class="tag">时令</span></div>
+            <div class="card-foot"><span>作者：味觉地图</span><span>阅读 2,871</span></div>
+          </div>
+        </article>
+        <article class="card" data-cat="route">
+          <img src="https://images.unsplash.com/photo-1508050919630-b135583b29ab?auto=format&fit=crop&w=800&q=60" alt="杭州运河沿线夜间步道与照明灯带" loading="lazy">
+          <div class="body">
+            <h3>运河夜跑路线实测笔记</h3>
+            <p>以拱宸桥为起终点，分段记录路面材质、照明条件与补给点分布，针对初次尝试夜跑的会员给出配速与装备建议。</p>
+            <div class="tags"><span class="tag">出行路线</span><span class="tag">运河</span></div>
+            <div class="card-foot"><span>作者：夜跑阿哲</span><span>阅读 2,455</span></div>
+          </div>
+        </article>
+        <article class="card" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=60" alt="社区共享办公空间内的木质长桌与绿植" loading="lazy">
+          <div class="body">
+            <h3>老社区公共空间改造讨论</h3>
+            <p>围绕城北一处老旧小区的架空层改造，居民与设计从业者共同讨论休憩区、儿童活动区与充电设施的合理配比。</p>
+            <div class="tags"><span class="tag">社区生活</span><span class="tag">公共空间</span></div>
+            <div class="card-foot"><span>作者：城北住户</span><span>阅读 2,103</span></div>
+          </div>
+        </article>
+        <article class="card" data-cat="city">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=60" alt="城市道路早高峰车流与远处高楼" loading="lazy">
+          <div class="body">
+            <h3>城西通勤时段体验记录</h3>
+            <p>三位会员分别以地铁、公交与骑行的方式通勤一周，比较耗时波动与舒适度，并给出换乘节点的避峰建议。</p>
+            <div class="tags"><span class="tag">城市观察</span><span class="tag">通勤</span></div>
+            <div class="card-foot"><span>作者：早八通勤组</span><span>阅读 1,932</span></div>
+          </div>
+        </article>
+        <article class="card" data-cat="food">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=60" alt="临街咖啡店窗边座位与手冲咖啡器具" loading="lazy">
+          <div class="body">
+            <h3>社区咖啡店经营实录对谈</h3>
+            <p>与三位店主聊了聊选址、客群与淡旺季经营，记录杭州社区小店在租金、客流与产品更新之间的真实取舍。</p>
+            <div class="tags"><span class="tag">杭帮美食</span><span class="tag">小店</span></div>
+            <div class="card-foot"><span>作者：街角编辑部</span><span>阅读 1,788</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">该分类下暂时没有话题，试试切换其他标签。</p>
+
+      <div class="interact" id="topicInteract">
+        <button class="act" data-act="like" type="button"><span aria-hidden="true">♡</span> 点赞 <b data-like>128</b></button>
+        <button class="act" data-act="save" type="button"><span aria-hidden="true">☆</span> 收藏</button>
+        <button class="act" data-act="copy" type="button">复制本页链接</button>
+        <button class="act" data-act="author" type="button">查看作者信息</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 街巷指南 -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CITY GUIDE</span>
+        <h2 id="guide-title">街巷指南：用脚步丈量杭州的生活半径</h2>
+        <p>指南内容由会员实地走访后整理，尽量保留时间、路线与观察条件，方便你按自己的节奏安排一次短途漫游。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=400&q=60" alt="杭州老城区窄巷与白墙灰瓦建筑" loading="lazy"></div>
+          <div>
+            <h3>从南宋御街到河坊街的慢行线</h3>
+            <p>全程约三点二公里，串联传统街区与市井小巷，适合上午出发。沿途可留意老建筑的立面细节与街区业态更替。</p>
+            <div class="meta">步行 · 约 90 分钟 · 阅读 1,644</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1502759683299-cdcd6974244f?auto=format&fit=crop&w=400&q=60" alt="西湖边垂柳与湖上游船远景" loading="lazy"></div>
+          <div>
+            <h3>西湖西线清晨观察路线</h3>
+            <p>避开主入口人流，沿湖西侧支路行进，记录清晨光线与鸟类活动。建议携带轻便望远镜，注意不惊扰周边生态。</p>
+            <div class="meta">步行 · 约 70 分钟 · 阅读 1,502</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=60" alt="城市夜色中的河道与桥面倒影" loading="lazy">
+          </div>
+          <div>
+            <h3>运河夜色与桥梁观察</h3>
+            <p>从拱宸桥到小河直街，记录夜间灯光与桥体结构，会员整理了适合静态拍摄的点位与避开反光的时间段。</p>
+            <div class="meta">步行 · 约 60 分钟 · 阅读 1,387</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=60" alt="市集摊位上摆放的本地时令食材" loading="lazy"></div>
+          <div>
+            <h3>早市食材与市井节奏</h3>
+            <p>会员按周记录早市开市时间、热门摊位与季节食材变化，为喜欢在家做饭的居民提供一份实用采购时间表。</p>
+            <div class="meta">市集 · 约 50 分钟 · 阅读 1,266</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会员声音 -->
+  <section id="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">VOICES</span>
+        <h2 id="voices-title">会员声音：真实交流让城市话题更有温度</h2>
+        <p>以下内容来自论坛会员的公开分享，均围绕杭州本地生活展开，评论区保持理性讨论与信息补充的传统。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=60" alt="读者在书店内翻阅城市主题书籍" loading="lazy">
+          <div class="body">
+            <h3>“论坛让我重新认识了住了十年的城区”</h3>
+            <p>会员林女士分享：以前通勤只走固定路线，跟着论坛的街巷帖走了几次，才发现附近还有不少安静的小公园与旧书店。</p>
+            <div class="card-foot"><span>会员：林女士</span><span>话题：城市观察</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=60" alt="餐厅内多道菜品摆放整齐的餐桌" loading="lazy">
+          <div class="body">
+            <h3>“点评写得细，选餐厅就有了依据”</h3>
+            <p>会员周先生表示，论坛的杭帮菜点评会标注分量、等位时间与适合人数，比单纯的口味评价更能帮助家庭聚餐做决定。</p>
+            <div class="card-foot"><span>会员：周先生</span><span>话题：杭帮美食</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=60" alt="多位年轻人在社区空间围坐交流" loading="lazy">
+          <div class="body">
+            <h3>“同城交流最重要的是彼此尊重”</h3>
+            <p>会员小陈提到，论坛的讨论氛围相对克制，遇到分歧时大家更愿意补充事实与亲身体验，这让新成员也更敢于发言。</p>
+            <div class="card-foot"><span>会员：小陈</span><span>话题：社区生活</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排行 + 加入 -->
+  <section id="rank" aria-labelledby="rank-title">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div>
+          <div class="sec-head" style="margin-bottom:1.2rem">
+            <span class="kicker">WEEKLY RANKING</span>
+            <h2 id="rank-title">本周话题排行</h2>
+            <p>按阅读、回复与信息完整度综合排序，每周一更新。</p>
+          </div>
+          <ol class="rank">
+            <li><span class="num">1</span><span class="t">湖滨步行街的人流时段观察</span><span class="h">3,204</span></li>
+            <li><span class="num">2</span><span class="t">秋季杭帮菜菜单点评合集</span><span class="h">2,871</span></li>
+            <li><span class="num">3</span><span class="t">运河夜跑路线实测笔记</span><span class="h">2,455</span></li>
+            <li><span class="num">4</span><span class="t">老社区公共空间改造讨论</span><span class="h">2,103</span></li>
+            <li><span class="num">5</span><span class="t">城西通勤时段体验记录</span><span class="h">1,932</span></li>
+            <li><span class="num">6</span><span class="t">社区咖啡店经营实录对谈</span><span class="h">1,788</span></li>
+          </ol>
+        </div>
+        <div id="join">
+          <div class="sec-head" style="margin-bottom:1.2rem">
+            <span class="kicker">JOIN US</span>
+            <h2>加入杭州一品探花论坛</h2>
+            <p>无论你是长期居住的本地居民，还是刚到杭州的新朋友，都可以在这里分享观察、提出问题、参与讨论。</p>
+          </div>
+          <div class="card" style="padding:1.4rem">
+            <h3 style="margin-bottom:.6rem">投稿与交流方式</h3>
+            <p style="color:var(--ink-soft);font-size:.93rem;margin-bottom:.9rem">论坛接受城市观察、生活点评与路线实测类投稿。请在投稿中写明时间、地点与观察条件，编辑组会在三个工作日内给出反馈。</p>
+            <ul style="list-style:none;font-size:.9rem;color:var(--ink-soft);display:grid;gap:.5rem;margin-bottom:1.1rem">
+              <li>· 城市观察：街景变化、公共空间使用体验</li>
+              <li>· 生活点评：餐饮、书店、市集与社区小店</li>
+              <li>· 路线实测：步行、骑行与公共交通体验</li>
+            </ul>
+            <button class="btn btn-primary" id="openSubmit" type="button">我要投稿</button>
+            <button class="act" data-act="share" type="button" style="margin-left:.5rem">分享本页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">常见问答</h2>
+        <p>关于浏览、投稿与社区规则的常见问题，点击问题即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button">杭州一品探花论坛主要讨论哪些内容？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>论坛以杭州城市生活为核心，覆盖城市观察、杭帮美食、出行路线与社区生活四个方向。所有话题都围绕本地日常生活展开，强调可验证的细节与亲身经验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">如何参与话题投稿？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>可通过页面中的投稿入口提交选题与内容概要，说明时间、地点与观察方式。编辑组会在三个工作日内回复，通过后会协助完成排版与配图建议。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">论坛的点评内容如何保持参考价值？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>点评帖建议写明到访时间、等位与消费区间、适合人数等客观信息，并区分个人偏好与普遍体验。编辑组会定期回访过时信息并标注更新时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">可以在论坛发布商业推广内容吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>论坛鼓励真实体验分享，不接受未标明的推广内容。涉及合作的内容需在帖首明确标注来源，否则编辑组将进行提示或下架处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">新会员怎样更快融入讨论？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>建议先从阅读热门话题与街巷指南开始，了解论坛的表达习惯。回复时补充自己的观察或提问即可，不必追求长篇，清楚、具体最重要。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>杭州一品探花论坛</h4>
+        <p style="font-size:.86rem;line-height:1.8">以杭州为原点的城市生活观察与同城交流社区，记录街巷、饮食与公共空间的日常变化，让讨论回到真实生活。</p>
+      </div>
+      <div>
+        <h4>板块导航</h4>
+        <ul>
+          <li><a href="#about">关于论坛</a></li>
+          <li><a href="#topics">热门话题</a></li>
+          <li><a href="#guide">街巷指南</a></li>
+          <li><a href="#voices">会员声音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容方向</h4>
+        <ul>
+          <li><a href="#topics">城市观察</a></li>
+          <li><a href="#topics">杭帮美食</a></li>
+          <li><a href="#topics">出行路线</a></li>
+          <li><a href="#topics">社区生活</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#rank">本周排行</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 杭州一品探花论坛 · 城市生活观察与同城交流</span>
+      <span>内容为社区分享，请遵守理性讨论与信息标注原则</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">作者信息</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl=document.getElementById('toast');
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('anchorNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'×':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰';
+    }
+  });
+
+  /* 搜索过滤 */
+  var searchInput=document.getElementById('siteSearch');
+  var searchBtn=document.getElementById('searchBtn');
+  function runSearch(){
+    var kw=searchInput.value.trim().toLowerCase();
+    if(!kw){toast('请输入关键词后再搜索');return;}
+    var cards=document.querySelectorAll('#topicGrid .card');
+    var hit=0;
+    cards.forEach(function(c){
+      var txt=(c.textContent+' '+(c.querySelector('img')?c.querySelector('img').alt:'')).toLowerCase();
+      var ok=txt.indexOf(kw)>-1;
+      c.style.display=ok?'':'none';
+      if(ok)hit++;
+    });
+    document.getElementById('emptyTip').style.display=hit?'none':'block';
+    setActiveChip(null);
+    toast(hit?('找到 '+hit+' 个相关话题'):'没有找到相关话题，试试其他关键词');
+  }
+  searchBtn.addEventListener('click',runSearch);
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();runSearch();}});
+  searchInput.addEventListener('input',function(){if(!searchInput.value.trim()){resetGrid();}});
+
+  /* 标签筛选 */
+  var chips=document.querySelectorAll('.chip');
+  function setActiveChip(cat){
+    chips.forEach(function(c){c.classList.toggle('on',cat!==null&&c.dataset.cat===cat);});
+  }
+  function resetGrid(){
+    document.querySelectorAll('#topicGrid .card').forEach(function(c){c.style.display='';});
+    document.getElementById('emptyTip').style.display='none';
+    setActiveChip('all');
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var cat=chip.dataset.cat;
+      setActiveChip(cat);
+      var hit=0;
+      document.querySelectorAll('#topicGrid .card').forEach(function(c){
+        var ok=(cat==='all'||c.dataset.cat===cat);
+        c.style.display=ok?'':'none';
+        if(ok)hit++;
+      });
+      document.getElementById('emptyTip').style.display=hit?'none':'block';
+      searchInput.value='';
+    });
+  });
+
+  /* 互动按钮：点赞/收藏/复制/分享 */
+  var liked=false,saved=false;
+  var likeBtn=document.querySelector('[data-act="like"]');
+  document.getElementById('topicInteract').addEventListener('click',function(e){
+    var btn=e.target.closest('.act');
+    if(!btn)return;
+    var act=btn.dataset.act;
+    if(act==='like'){
+      var num=likeBtn.querySelector('[data-like]');
+      liked=!liked;
+      btn.classList.toggle('liked',liked);
+      num.textContent=liked?(parseInt(num.textContent,10)+1):(parseInt(num.textContent,10)-1);
+      btn.querySelector('span').textContent=liked?'♥':'♡';
+      toast(liked?'已点赞，感谢你的支持':'已取消点赞');
+    }
+    if(act==='save'){
+      saved=!saved;
+      btn.classList.toggle('saved',saved);
+      btn.querySelector('span').textContent=saved?'★':'☆';
+      toast(saved?'已收藏到本地':'已取消收藏');
+    }
+    if(act==='copy'){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){toast('链接已复制');},function(){toast('复制失败，请手动复制');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');toast('链接已复制');}catch(err){toast('复制失败，请手动复制');}
+        document.body.removeChild(ta);
+      }
+    }
+    if(act==='author'){
+      openModal('作者信息','<p><strong>湖畔记录者</strong>，杭州本地居民，关注城市公共空间与街巷变化，在论坛持续更新湖滨一带的人流观察记录。</p><p>加入论坛时间：2019 年 · 公开话题：46 篇 · 擅长方向：城市观察、步行路线。</p>');
+    }
+    if(act==='share'){
+      btn.classList.add('shared');
+      var link=window.location.href;
+      if(navigator.share){
+        navigator.share({title:document.title,url:link}).catch(function(){toast('已生成分享链接，可手动复制');});
+      }else{
+        toast('分享链接：'+link);
+      }
+    }
+  });
+
+  /* 弹窗 */
+  var mask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  function openModal(title,html){
+    modalTitle.textContent=title;
+    modalBody.innerHTML=html;
+    mask.classList.add('show');
+    mask.setAttribute('aria-hidden','false');
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){
+    mask.classList.remove('show');
+    mask.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mask.classList.contains('show'))closeModal();});
+
+  document.getElementById('openSubmit').addEventListener('click',function(){
+    openModal('投稿入口','<p>请将稿件主题、观察时间与地点、内容概要发送至论坛编辑组邮箱：editor@example-forum.cn</p><p>我们会在三个工作日内回复，并在采用后协助完善排版与配图说明。感谢你为杭州城市生活记录贡献内容。</p>');
+  });
+
+  /* FAQ 手风琴 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!open)item.classList.add('open');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* 导航高亮 */
+  var sections=document.querySelectorAll('main section[id]');
+  var links=document.querySelectorAll('nav.anchor a');
+  if('IntersectionObserver' in window){
+    var ob=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+en.target.id);});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ob.observe(s);});
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"杭州一品探花论坛",
+  "url":"https://www.example-forum.cn/",
+  "description":"杭州一品探花论坛是聚焦杭州城市生活、街巷观察与同城交流的本地品牌社区。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"杭州一品探花论坛",
+    "foundingDate":"2017"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example-forum.cn/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
